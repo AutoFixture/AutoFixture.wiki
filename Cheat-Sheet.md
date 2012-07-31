@@ -278,4 +278,6 @@ A mocked instance of a type assignable from IInterface.
 
 ### More Information ###
 
+Note that `AutoMoqCustomization` overrides the default behavior wrt 'collection types' (`List`/`Array`/`IEnumerable<T>`), though  one can 'reinstate' that by adding a `MultipleCustomization` in front of it as discussed in [the Ordering article](http://blog.ploeh.dk/2012/07/31/TheOrderOfAutoFixtureCustomizationsMatter.aspx))
+
 http://blog.ploeh.dk/2010/08/19/AutoFixtureAsAnAutomockingContainer.aspx
