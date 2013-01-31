@@ -65,7 +65,7 @@ public class NumericSequenceCustomization : ICustomization
 }
 ```
 
-## DateTimes are random <a id="random-datetimes"></a>
+## <a id="random-datetimes"></a>DateTimes are random
 Just like numbers, `DateTime` instances are now generated randomly, in the interval of 2 years in the past to 2 years into the future, from the date a test is executed. The reasoning is that a good default Equivalance Set for dates (and times) consists of dates in close proximity with the present. Most systems should be able to handle such 'current' dates.
 
 If you don't like the range, you can customize the Fixture with a different `DateTime` range:
