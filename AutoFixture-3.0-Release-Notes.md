@@ -25,6 +25,7 @@ AutoFixture 3.0 will automatically return itself when a `Fixture`, `IFixture` or
 The following is an overview of the breaking changes in AutoFixture 3.0. After the initial list, each breaking change is described in more detail under its own headline.
 * [CreateAnonymous is now Create](#create-anonymous)
 * [Numbers are random](#random-numbers)
+* [DateTimes are random](#random-datetimes)
 * [ISpecimenBuilderComposer no longer exists](#ispecimen-builder-composer)
 * [SemanticComparison now only ships in its own NuGet package](#semantic-comparison)
 * [AutoFixture now requires .NET 4.0](#dot-net-4)
@@ -62,6 +63,29 @@ public class NumericSequenceCustomization : ICustomization
         fixture.Customizations.Add(new NumericSequenceGenerator());
     }
 }
+```
+
+## DateTimes are random <a id="random-datetimes"></a>
+Just like numbers, `DateTime` instances are now generated randomly, in the interval of 2 years in the past to 2 years into the future, from the date a test is executed. The reasoning is that a good default Equivalance Set for dates (and times) consists of dates in close proximity with the present. Most systems should be able to handle such 'current' dates.
+
+If you don't like the range, you can customize the Fixture with a different `DateTime` range:
+
+```csharp
+fixture.Customizations.Add(new RandomDateTimeSequenceGenerator(minDate, maxDate));
+```
+
+Or, even better, [encapsulate it in a Customization](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations.aspx).
+
+In case you need to re-apply the 2.x behavior for `DateTime` instances, this is possible with the `IncrementingDateTimeCustomization`:
+
+```csharp
+var fixture = new Fixture().Customize(new IncrementingDateTimeCustomization());
+```
+
+or, if you want the really old behaviour from AutoFixture 2.1 and before:
+
+```csharp
+var fixture = new Fixture().Customize(new CurrentDateTimeCustomization());
 ```
 
 ## ISpecimenBuilderComposer no longer exists <a id="ispecimen-builder-composer"></a>
