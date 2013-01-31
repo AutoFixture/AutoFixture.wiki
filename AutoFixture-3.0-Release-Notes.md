@@ -65,6 +65,28 @@ public class NumericSequenceCustomization : ICustomization
 }
 ```
 
+### Supplying a custom range ###
+
+To supply a custom range, customize an instance of the Fixture class with an instance of the `RandomNumericSequenceGenerator` and pass to its constructor a sequence of integer numbers (e.g. `-100, 100, 255`).
+
+> The sequence must be two positive or negative numbers optionally followed by a series of greater numbers.
+
+```csharp
+var fixture = new Fixture();
+fixture.Customizations.Add(
+    new RandomNumericSequenceGenerator(-100, 100, 255));
+
+var i = fixture.CreateAnonymous<int>();
+// Prints -> -95
+var l = fixture.CreateAnonymous<long>();
+// Prints -> 47
+var f = fixture.CreateAnonymous<float>();
+// Prints -> -82.0
+```
+
+After applying the customization, numbers are now created in the range of [-100, 100]. However, when requesting more numbers than the range size the range is automatically changed to [101, 255].
+
+
 ## <a id="random-datetimes"></a>DateTimes are random
 Just like numbers, `DateTime` instances are now generated randomly, in the interval of 2 years in the past to 2 years into the future, from the date a test is executed. The reasoning is that a good default Equivalance Set for dates (and times) consists of dates in close proximity with the present. Most systems should be able to handle such 'current' dates.
 
