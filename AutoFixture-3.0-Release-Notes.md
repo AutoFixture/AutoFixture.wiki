@@ -25,6 +25,7 @@ AutoFixture 3.0 will automatically return itself when a `Fixture`, `IFixture` or
 The following is an overview of the breaking changes in AutoFixture 3.0. After the initial list, each breaking change is described in more detail under its own headline.
 * [CreateAnonymous is now Create](#create-anonymous)
 * [Numbers are random](#random-numbers)
+* [ISpecimenBuilderComposer no longer exists](#ispecimen-builder-composer)
 * [SemanticComparison now only ships in its own NuGet package](#semantic-comparison)
 * [AutoFixture now requires .NET 4.0](#dot-net-4)
 
@@ -62,6 +63,20 @@ public class NumericSequenceCustomization : ICustomization
     }
 }
 ```
+
+## ISpecimenBuilderComposer no longer exists <a id="ispecimen-builder-composer"></a>
+The `ISpecimenBuilderComposer` interface has been removed. The interface was defined like this:
+
+```csharp
+public interface ISpecimenBuilderComposer
+{
+    ISpecimenBuilder Compose();
+}
+```
+
+The types that most prominently implemented this interface was `Fixture` (and `IFixture`) as well as the composers that are part of the `Build<T>` Fluent-style DSL.
+
+These types now directly implement `ISpecimenBuilder`, so instead of having to invoke `Compose` on an `ISpecimenBuilderComposer` you can now pass an `ISpecimenBuilder` directly.
 
 ## SemanticComparison now only ships in its own NuGet package <a id="semantic-comparison"></a>
 While the `Ploeh.SemanticComparison` library sprang out of the work done with AutoFixture, it doesn't share any code with AutoFixture. It's the oldest companion library for AutoFixture, and originally it was bundled with AutoFixture simply because in the beginning, it *was* implemented directly in the AutoFixture code base. When it was spun out to a separate library, it remained bundled with AutoFixture.
