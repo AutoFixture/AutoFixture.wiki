@@ -1,0 +1,18 @@
+Using [Semantic Versioning](http://semver.org) the shift from the 2.x version line to AutoFixture 3.0 marks not only new features, but also breaking changes.
+
+# What's new in AutoFixture 3.0?
+
+[list of new features go here]
+
+# Breaking Changes
+
+The following is an overview of the breaking changes in AutoFixture 3.0. After the initial list, each breaking change is described in more detail under its own headline.
+* SemanticComparison now only ships in its own NuGet package.
+
+## SemanticComparison now only ships in its own NuGet package.
+
+While the Ploeh.SemanticComparison library sprang out of the work done with AutoFixture, it doesn't share any code with AutoFixture. It's the oldest companion library for AutoFixture, and originally it was bundled with AutoFixture simply because in the beginning, it *was* implemented directly in the AutoFixture code base. When it was spun out to a separate library, it remained bundled with AutoFixture.
+
+Through all of 2.x, SemanticComparison has been included in the [AutoFixture](http://nuget.org/packages/AutoFixture/) NuGet package, for no other reason that these two libraries were historically bundled.
+
+Starting with AutoFixture 3.0, the *AutoFixture* NuGet package only contains AutoFixture itself. SemanticComparison is available via the [SemanticComparison](http://nuget.org/packages/SemanticComparison/) NuGet package.
