@@ -5,7 +5,7 @@ The following is an overview of the new features in AutoFixture 3.0. After the i
 * [Fixture can now resolve itself](#fixture-resolve)
 
 ## Fixture can now resolve itself<a id="fixture-resolve"></a>
-AutoFixture 2.x couldn't resolve itself. While a Fixture instance was able to create an instance of the Fixture class (but returning a *new* instance of Fixture), it couldn't handle requests for IFixture or ISpecimenBuilderComposer. This was particularly a problem when requesting an instance of the [Generator](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/Generator.cs) class, or when working with the *AutoFixture.Idioms* library.
+AutoFixture 2.x couldn't resolve itself. While a `Fixture` instance was able to create an instance of the `Fixture` class (but returning a *new* instance of `Fixture`), it couldn't handle requests for `IFixture` or ISpecimenBuilderComposer. This was particularly a problem when requesting an instance of the [Generator](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/Generator.cs) class, or when working with the *AutoFixture.Idioms* library.
 
 This often required a customization like this:
 
@@ -19,7 +19,7 @@ public class SpecimenBuilderComposerCustomization : ICustomization
 }
 ```
 
-AutoFixture 3.0 will automatically return itself when a Fixture, IFixture or ISpecimenBuilder is requested, making customizations such as the above example redundant.
+AutoFixture 3.0 will automatically return itself when a `Fixture`, `IFixture` or `ISpecimenBuilder` is requested, making customizations such as the above example redundant.
 
 # Breaking Changes <a id="breaking-changes"></a>
 The following is an overview of the breaking changes in AutoFixture 3.0. After the initial list, each breaking change is described in more detail under its own headline.
@@ -27,7 +27,7 @@ The following is an overview of the breaking changes in AutoFixture 3.0. After t
 * [SemanticComparison now only ships in its own NuGet package](#semantic-comparison)
 
 ## CreateAnonymous is now Create <a id="create-anonymous"></a>
-The original naming of the CreateAnonymous method was inspired by the pattern language presented in [xUnit Test Patterns](http://amzn.to/Up3Oss), where an *Anonymous Value* is an object (or primitive) where you don't care about the exact value of the object - exactly what AutoFixture creates.
+The original naming of the `CreateAnonymous` method was inspired by the pattern language presented in [xUnit Test Patterns](http://amzn.to/Up3Oss), where an *Anonymous Value* is an object (or primitive) where you don't care about the exact value of the object - exactly what AutoFixture creates.
 
 Unfortunately, feedback indicated that many newcomers to AutoFixture found the `CreateAnonymous` name intimidating. In order to make the API more friendly, the `CreateAnonymous` method has been renamed to `Create`.
 
