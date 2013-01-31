@@ -40,10 +40,13 @@ Numbers (integers, bytes, decimals, floats, etc.) are now created using a random
 Thus, while numbers are still initially going to fall in the Equivalence Set of *small, positive integers* they are no longer guaranteed to arrive in any order.
 The 2.x behavior can be re-applied by adding a NumericSequenceGenerator to the Fixture's Customizations:
 
+```csharp
     fixture.Customizations.Add(new NumericSequenceGenerator());
+```
 
 The best option is to [encapsulate this in a Customization](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations.aspx), like this:
 
+```csharp
     public class NumericSequenceCustomization : ICustomization
     {
         public void Customize(IFixture fixture)
@@ -51,6 +54,7 @@ The best option is to [encapsulate this in a Customization](http://blog.ploeh.dk
             fixture.Customizations.Add(new NumericSequenceGenerator());
         }
     }
+```
 
 ## SemanticComparison now only ships in its own NuGet package<a id="semantic-comparison"></a>
 While the `Ploeh.SemanticComparison` library sprang out of the work done with AutoFixture, it doesn't share any code with AutoFixture. It's the oldest companion library for AutoFixture, and originally it was bundled with AutoFixture simply because in the beginning, it *was* implemented directly in the AutoFixture code base. When it was spun out to a separate library, it remained bundled with AutoFixture.
