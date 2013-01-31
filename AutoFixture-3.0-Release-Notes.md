@@ -26,6 +26,7 @@ The following is an overview of the breaking changes in AutoFixture 3.0. After t
 * [CreateAnonymous is now Create](#create-anonymous)
 * [Numbers are random](#random-numbers)
 * [SemanticComparison now only ships in its own NuGet package](#semantic-comparison)
+* [AutoFixture now requires .NET 4.0](#dot-net-4)
 
 ## CreateAnonymous is now Create <a id="create-anonymous"></a>
 The original naming of the `CreateAnonymous` method was inspired by the pattern language presented in [xUnit Test Patterns](http://amzn.to/Up3Oss), where an *Anonymous Value* is an object (or primitive) where you don't care about the exact value of the object - exactly what AutoFixture creates.
@@ -62,9 +63,14 @@ public class NumericSequenceCustomization : ICustomization
 }
 ```
 
-## SemanticComparison now only ships in its own NuGet package<a id="semantic-comparison"></a>
+## SemanticComparison now only ships in its own NuGet package <a id="semantic-comparison"></a>
 While the `Ploeh.SemanticComparison` library sprang out of the work done with AutoFixture, it doesn't share any code with AutoFixture. It's the oldest companion library for AutoFixture, and originally it was bundled with AutoFixture simply because in the beginning, it *was* implemented directly in the AutoFixture code base. When it was spun out to a separate library, it remained bundled with AutoFixture.
 
 Through all of 2.x, SemanticComparison has been included in the [AutoFixture](http://nuget.org/packages/AutoFixture/) NuGet package, for no other reason that these two libraries were historically bundled.
 
 Starting with AutoFixture 3.0, the *AutoFixture* NuGet package only contains AutoFixture itself. SemanticComparison is available via the [SemanticComparison](http://nuget.org/packages/SemanticComparison/) NuGet package.
+
+## AutoFixture now requires .NET 4.0 <a id="dot-net-4"></a>
+AutoFixture 2.x was compiled against .NET 3.5. A survey among users of AutoFixture performed more than a year ago showed that no users actually wrote unit tests on .NET 3.5. While AutoFixture 3.0 doesn't yet use any .NET 4.0 features, future versions in the 3.x line may, so AutoFixture and all companion libraries are now compiled against .NET 4.0.
+
+This means that in order to use AutoFixture, your unit tests must target .NET 4.0 or higher. Your System Under Test can be whatever you can make work; AutoFixture has no requirements in that regard.
