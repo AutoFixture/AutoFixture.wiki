@@ -32,6 +32,12 @@ The original naming of the `CreateAnonymous` method was inspired by the pattern 
 
 Unfortunately, feedback indicated that many newcomers to AutoFixture found the `CreateAnonymous` name intimidating. In order to make the API more friendly, the `CreateAnonymous` method has been renamed to `Create`.
 
+The most common symptom of this is this compiler error:
+
+> Instance argument: cannot convert from 'Ploeh.AutoFixture.Fixture' to Ploeh.AutoFixture.Kernel.ISpecimenContext'
+
+Just replace `CreateAnonymous` with `Create`
+
 ## Numbers are random <a id="#random-numbers"></a>
 Numbers (integers, bytes, decimals, floats, etc.) are now created using a random algorithm. In keeping with the original concept of [Constrained Non-determinism](http://blog.ploeh.dk/2009/03/05/ConstrainedNonDeterminism.aspx) numbers are generated within proper ranges:
 * The first numbers are generated within the range of [1, 255], as this is a set of values that are valid for all numeric data types. The smallest numeric data type in .NET is [System.Byte](http://msdn.microsoft.com/en-us/library/yyb1w04y.aspx), which fits in this range.
