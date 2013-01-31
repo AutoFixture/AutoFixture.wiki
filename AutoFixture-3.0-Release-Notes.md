@@ -41,19 +41,19 @@ Thus, while numbers are still initially going to fall in the Equivalence Set of 
 The 2.x behavior can be re-applied by adding a NumericSequenceGenerator to the Fixture's Customizations:
 
 ```csharp
-    fixture.Customizations.Add(new NumericSequenceGenerator());
+fixture.Customizations.Add(new NumericSequenceGenerator());
 ```
 
 The best option is to [encapsulate this in a Customization](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations.aspx), like this:
 
 ```csharp
-    public class NumericSequenceCustomization : ICustomization
+public class NumericSequenceCustomization : ICustomization
+{
+    public void Customize(IFixture fixture)
     {
-        public void Customize(IFixture fixture)
-        {
-            fixture.Customizations.Add(new NumericSequenceGenerator());
-        }
+        fixture.Customizations.Add(new NumericSequenceGenerator());
     }
+}
 ```
 
 ## SemanticComparison now only ships in its own NuGet package<a id="semantic-comparison"></a>
