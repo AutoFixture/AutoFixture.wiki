@@ -24,12 +24,33 @@ AutoFixture 3.0 will automatically return itself when a `Fixture`, `IFixture` or
 # Breaking Changes <a id="breaking-changes"></a>
 The following is an overview of the breaking changes in AutoFixture 3.0. After the initial list, each breaking change is described in more detail under its own headline.
 * [CreateAnonymous is now Create](#create-anonymous)
+* [Numbers are random](#random-numbers)
 * [SemanticComparison now only ships in its own NuGet package](#semantic-comparison)
 
 ## CreateAnonymous is now Create <a id="create-anonymous"></a>
 The original naming of the `CreateAnonymous` method was inspired by the pattern language presented in [xUnit Test Patterns](http://amzn.to/Up3Oss), where an *Anonymous Value* is an object (or primitive) where you don't care about the exact value of the object - exactly what AutoFixture creates.
 
 Unfortunately, feedback indicated that many newcomers to AutoFixture found the `CreateAnonymous` name intimidating. In order to make the API more friendly, the `CreateAnonymous` method has been renamed to `Create`.
+
+## Numbers are random <a id="#random-numbers"></a>
+Numbers (integers, bytes, decimals, floats, etc.) are now created using a random algorithm. In keeping with the original concept of [Constrained Non-determinism](http://blog.ploeh.dk/2009/03/05/ConstrainedNonDeterminism.aspx) numbers are generated within proper ranges:
+* The first numbers are generated within the range of [1, 255], as this is a set of values that are valid for all numeric data types. The smallest numeric data type in .NET is [System.Byte](http://msdn.microsoft.com/en-us/library/yyb1w04y.aspx), which fits in this range.
+* When the first 255 integers have been used, numbers are subsequently picked from the range [256, 32767], which corresponds to the remaining positive numbers available for [System.Int16](http://msdn.microsoft.com/en-us/library/e07e6fds.aspx).
+* Etc.
+Thus, while numbers are still initially going to fall in the Equivalence Set of *small, positive integers* they are no longer guaranteed to arrive in any order.
+The 2.x behavior can be re-applied by adding a NumericSequenceGenerator to the Fixture's Customizations:
+
+    fixture.Customizations.Add(new NumericSequenceGenerator());
+
+The best option is to [encapsulate this in a Customization](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations.aspx), like this:
+
+    public class NumericSequenceCustomization : ICustomization
+    {
+        public void Customize(IFixture fixture)
+        {
+            fixture.Customizations.Add(new NumericSequenceGenerator());
+        }
+    }
 
 ## SemanticComparison now only ships in its own NuGet package<a id="semantic-comparison"></a>
 While the `Ploeh.SemanticComparison` library sprang out of the work done with AutoFixture, it doesn't share any code with AutoFixture. It's the oldest companion library for AutoFixture, and originally it was bundled with AutoFixture simply because in the beginning, it *was* implemented directly in the AutoFixture code base. When it was spun out to a separate library, it remained bundled with AutoFixture.
