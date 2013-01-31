@@ -41,7 +41,7 @@ The most common symptom of this is this compiler error:
 
 Just replace `CreateAnonymous` with `Create`
 
-## Numbers are random <a id="#random-numbers"></a>
+## <a id="#random-numbers"></a>Numbers are random
 Numbers (integers, bytes, decimals, floats, etc.) are now created using a random algorithm. In keeping with the original concept of [Constrained Non-determinism](http://blog.ploeh.dk/2009/03/05/ConstrainedNonDeterminism.aspx) numbers are generated within proper ranges:
 * The first numbers are generated within the range of [1, 255], as this is a set of values that are valid for all numeric data types. The smallest numeric data type in .NET is [System.Byte](http://msdn.microsoft.com/en-us/library/yyb1w04y.aspx), which fits in this range.
 * When the first 255 integers have been used, numbers are subsequently picked from the range [256, 32767], which corresponds to the remaining positive numbers available for [System.Int16](http://msdn.microsoft.com/en-us/library/e07e6fds.aspx).
