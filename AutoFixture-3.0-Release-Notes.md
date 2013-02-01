@@ -3,6 +3,7 @@ Using [Semantic Versioning](http://semver.org) the shift from the 2.x version li
 # What's new in AutoFixture 3.0?<a id="new-features"></a>
 The following is an overview of the new features in AutoFixture 3.0. After the initial list, each new feature is described in more detail under its own headline.
 * [Fixture can now resolve itself](#fixture-resolve)
+* [Iterators are stable and finite by default](#stable-finite-sequence)
 
 ## Fixture can now resolve itself<a id="fixture-resolve"></a>
 AutoFixture 2.x couldn't resolve itself. While a `Fixture` instance was able to create an instance of the `Fixture` class (but returning a *new* instance of `Fixture`), it couldn't handle requests for `IFixture` or ISpecimenBuilderComposer. This was particularly a problem when requesting an instance of the [Generator](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/Generator.cs) class, or when working with the *AutoFixture.Idioms* library.
@@ -20,6 +21,9 @@ public class SpecimenBuilderComposerCustomization : ICustomization
 ```
 
 AutoFixture 3.0 will automatically return itself when a `Fixture`, `IFixture` or `ISpecimenBuilder` is requested, making customizations such as the above example redundant.
+
+## <a id="stable-finite-sequence"></a>Iterators are stable and finite by default
+In AutoFixture 2.x, [enumerables were dynamic by design](http://blog.ploeh.dk/2011/04/18/EnumerablesAreDynamicalsoInAutoFixture.aspx). In AutoFixture, the default behavior is to return a stable, finite sequence.
 
 # <a id="breaking-changes"></a>Breaking Changes
 The following is an overview of the breaking changes in AutoFixture 3.0. After the initial list, each breaking change is described in more detail under its own headline.
