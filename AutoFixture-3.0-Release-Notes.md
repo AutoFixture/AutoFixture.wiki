@@ -1,4 +1,15 @@
-Using [Semantic Versioning](http://semver.org) the shift from the 2.x version line to AutoFixture 3.0 marks not only [new features](#new-features), but also [breaking changes](#breaking-changes).
+Using [Semantic Versioning](http://semver.org) the shift from the 2.x version line to AutoFixture 3.0 marks not only [new features](#new-features), but also [breaking changes](#breaking-changes). Actually, there are more breaking changes than new features, and you could even argue that some of the new features constitute breaking changes.
+
+Since [AutoFixture's versioning scheme changed to Semantic Versioning](http://blog.ploeh.dk/2011/09/06/AutoFixtureGoesContinuousDeliveryWithSemanticVersioning.aspx) the minor version has grown from 2.2 to 2.16, indicating at least 14 new features as well as numerous bug fixes. While we have been able to continue to add new features to the 2.x line, we've been saving up a collection of breaking changes. Some of these changes open up new possibilities for future development, so while we could have continued to add new features to 2.x, the time has come to collect these desirable breaking changes together and release a new major version of AutoFixture.
+
+However, because of the way Semantic Versioning works, and since AutoFixture is released in a Continuous Delivery fashion, it means that the AutoFixture 3.0 release is mostly about breaking changes.
+
+## Why upgrade?
+If AutoFixture 3.0 mostly consists of breaking changes and has few new features, why should you upgrade? It sounds like all work with few benefits.
+
+That may be true, but on the other hand, if you want to stay current with AutoFixture, you will have to upgrade, since the 3.0 version is going to be the foundation for all new features. There will be no more new features or bug fixes for 2.x.
+
+We realize that this may be painful, although we've gone to great lengths to minimize the impact of the breaking changes. Still, the last breaking change introduced to AutoFixture is more than a year ago, and we have no plans of introducing new breaking changes in the near future.
 
 # What's new in AutoFixture 3.0?<a id="new-features"></a>
 The following is an overview of the new features in AutoFixture 3.0. After the initial list, each new feature is described in more detail under its own headline.
