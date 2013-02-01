@@ -22,7 +22,7 @@ The following is an overview of the new features in AutoFixture 3.0. After the i
 * [Default URI scheme is now "http"](#http-scheme)
 
 ## Fixture can now resolve itself<a id="fixture-resolve"></a>
-AutoFixture 2.x couldn't resolve itself. While a `Fixture` instance was able to create an instance of the `Fixture` class (but returning a *new* instance of `Fixture`), it couldn't handle requests for `IFixture` or ISpecimenBuilderComposer. This was particularly a problem when requesting an instance of the [Generator](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/Generator.cs) class, or when working with the *AutoFixture.Idioms* library.
+AutoFixture 2.x couldn't resolve itself. While a `Fixture` instance was able to create an instance of the `Fixture` class (but returning a *new* instance of `Fixture`), it couldn't handle requests for `IFixture` or `ISpecimenBuilderComposer`. This was particularly a problem when requesting an instance of the [Generator](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/Generator.cs) class, or when working with the *AutoFixture.Idioms* library.
 
 This often required a customization like this:
 
