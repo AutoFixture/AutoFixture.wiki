@@ -9,7 +9,7 @@ If AutoFixture 3.0 mostly consists of breaking changes and has few new features,
 
 That may be true, but on the other hand, if you want to stay current with AutoFixture, you will have to upgrade, since the 3.0 version is going to be the foundation for all new features. There will be no more new features or bug fixes for 2.x.
 
-We realize that this may be painful, although we've gone to great lengths to minimize the impact of the breaking changes. Still, the last breaking change introduced to AutoFixture is more than a year ago, and we have no plans of introducing new breaking changes in the near future.
+We realize that this may be painful, although we've gone to great lengths to minimize the impact of the breaking changes. Still, the last breaking change introduced to AutoFixture was more than a year ago, and we have no plans of introducing new breaking changes in the near future.
 
 ## Where do I get it?
 Right now AutoFixture 3.0 is undergoing a short beta period, so it's not yet available via normal channels. Instead, a [special build is available from Ge.tt](http://ge.tt/4bjTHtW/v/0). The download is a single .zip file with a collection of NuGet package files (one per AutoFixture NuGet package). [Read this](http://stackoverflow.com/q/10240029/126014) if you need help installing a NuGet package from a local directory.
