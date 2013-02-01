@@ -11,6 +11,9 @@ That may be true, but on the other hand, if you want to stay current with AutoFi
 
 We realize that this may be painful, although we've gone to great lengths to minimize the impact of the breaking changes. Still, the last breaking change introduced to AutoFixture is more than a year ago, and we have no plans of introducing new breaking changes in the near future.
 
+## Where do I get it?
+Right now AutoFixture 3.0 is undergoing a short beta period, so it's not yet available via normal channels. Instead, a [special build is available from Ge.tt](http://ge.tt/4bjTHtW/v/0). The download is a single .zip file with a collection of NuGet package files (one per AutoFixture NuGet package). [Read this](http://stackoverflow.com/q/10240029/126014) if you need help installing a NuGet package from a local directory.
+
 # What's new in AutoFixture 3.0?<a id="new-features"></a>
 The following is an overview of the new features in AutoFixture 3.0. After the initial list, each new feature is described in more detail under its own headline.
 * [Fixture can now resolve itself](#fixture-resolve)
