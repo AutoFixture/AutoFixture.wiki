@@ -4,6 +4,7 @@ Using [Semantic Versioning](http://semver.org) the shift from the 2.x version li
 The following is an overview of the new features in AutoFixture 3.0. After the initial list, each new feature is described in more detail under its own headline.
 * [Fixture can now resolve itself](#fixture-resolve)
 * [Iterators are stable and finite by default](#stable-finite-sequence)
+* [Various collections are filled by default](#multiples)
 
 ## Fixture can now resolve itself<a id="fixture-resolve"></a>
 AutoFixture 2.x couldn't resolve itself. While a `Fixture` instance was able to create an instance of the `Fixture` class (but returning a *new* instance of `Fixture`), it couldn't handle requests for `IFixture` or ISpecimenBuilderComposer. This was particularly a problem when requesting an instance of the [Generator](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/Generator.cs) class, or when working with the *AutoFixture.Idioms* library.
@@ -24,6 +25,13 @@ AutoFixture 3.0 will automatically return itself when a `Fixture`, `IFixture` or
 
 ## <a id="stable-finite-sequence"></a>Iterators are stable and finite by default
 In AutoFixture 2.x, [enumerables were dynamic by design](http://blog.ploeh.dk/2011/04/18/EnumerablesAreDynamicalsoInAutoFixture.aspx). In AutoFixture, the default behavior is to return a stable, finite sequence.
+
+Thus, the `StableFiniteSequenceCustomization` is now redundant.
+
+## <a id="multiples"></a>Various collections are filled by default
+In AutoFixture 2.x, [collections were empty by default](http://blog.ploeh.dk/2011/02/08/CreatingGeneralPopulatedListsWithAutoFixture.aspx). More specifically, concrete collections such as `List<T>`, `Collection<T>`, arrays, etc. would be created, but tend to be empty. Abstract 'collections' such as `IList<T>`, `IEnumerable<T>`, `ICollection<T>` wouldn't be created at all, because a default Fixture can't resolve interface types.
+
+In AutoFixture 3.0, a default `Fixture` instance resolves and populates such collection types. Thus, the `MultipleCustomization` is now redundant.
 
 # <a id="breaking-changes"></a>Breaking Changes
 The following is an overview of the breaking changes in AutoFixture 3.0. After the initial list, each breaking change is described in more detail under its own headline.
