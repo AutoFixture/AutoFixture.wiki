@@ -5,6 +5,7 @@ The following is an overview of the new features in AutoFixture 3.0. After the i
 * [Fixture can now resolve itself](#fixture-resolve)
 * [Iterators are stable and finite by default](#stable-finite-sequence)
 * [Various collections are filled by default](#multiples)
+* [Default URI scheme is now "http"](#http-scheme)
 
 ## Fixture can now resolve itself<a id="fixture-resolve"></a>
 AutoFixture 2.x couldn't resolve itself. While a `Fixture` instance was able to create an instance of the `Fixture` class (but returning a *new* instance of `Fixture`), it couldn't handle requests for `IFixture` or ISpecimenBuilderComposer. This was particularly a problem when requesting an instance of the [Generator](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/Generator.cs) class, or when working with the *AutoFixture.Idioms* library.
@@ -32,6 +33,25 @@ Thus, the `StableFiniteSequenceCustomization` is now redundant.
 In AutoFixture 2.x, [collections were empty by default](http://blog.ploeh.dk/2011/02/08/CreatingGeneralPopulatedListsWithAutoFixture.aspx). More specifically, concrete collections such as `List<T>`, `Collection<T>`, arrays, etc. would be created, but tend to be empty. Abstract 'collections' such as `IList<T>`, `IEnumerable<T>`, `ICollection<T>` wouldn't be created at all, because a default Fixture can't resolve interface types.
 
 In AutoFixture 3.0, a default `Fixture` instance resolves and populates such collection types. Thus, the `MultipleCustomization` is now redundant.
+
+## <a id="http-scheme"></a>Default URI scheme is now "http"
+In AutoFixture 2.x, the [default URI scheme was "scheme"](http://nikosbaxevanis.com/2012/04/19/uri-support-in-autofixture/). This tended to cause problems when testing against e.g. the ASP.NET Web API, where the only allowed URI schemes are "http" and "https".
+
+This required you to write a Customization like this:
+
+```csharp
+public class HttpSchemeCustomization : ICustomization
+{
+    public void Customize(IFixture fixture)
+    {
+        fixture.Inject(new UriScheme("http"));
+    }
+}
+```
+
+While a URI can have many different schemes, the most common scheme seems to be "http", so it makes sense to make this the default instead of the neutral, but entirely made-up scheme "scheme".
+
+Thus, in AutoFixture 3.0, the default URI scheme is "http", and Customizations like the above `HttpSchemeCustomization` are now redundant.
 
 # <a id="breaking-changes"></a>Breaking Changes
 The following is an overview of the breaking changes in AutoFixture 3.0. After the initial list, each breaking change is described in more detail under its own headline.
