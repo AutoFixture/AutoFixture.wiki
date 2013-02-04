@@ -12,7 +12,7 @@ That may be true, but on the other hand, if you want to stay current with AutoFi
 We realize that this may be painful, although we've gone to great lengths to minimize the impact of the breaking changes. Still, the last breaking change introduced to AutoFixture was more than a year ago, and we have no plans of introducing new breaking changes in the near future.
 
 ## Where do I get it?
-Right now AutoFixture 3.0 is undergoing a short beta period, so it's not yet available via normal channels. Instead, a [special build is available from Ge.tt](http://ge.tt/4bjTHtW/v/0). The download is a single .zip file with a collection of NuGet package files (one per AutoFixture NuGet package). [Read this](http://stackoverflow.com/q/10240029/126014) if you need help installing a NuGet package from a local directory.
+Right now AutoFixture 3.0 is undergoing a short beta period, so it's not yet available via normal channels. Instead, a [special build is available from Ge.tt](http://ge.tt/5KYH0PX/v/0?c). The download is a single .zip file with a collection of NuGet package files (one per AutoFixture NuGet package). The version of all NuGet package files and assemblies is 3.0.1. [Read this](http://stackoverflow.com/q/10240029/126014) if you need help installing a NuGet package from a local directory.
 
 ### Please provide feedback
 If you decide to take the limited beta for a spin, [please provide feedback](https://github.com/AutoFixture/AutoFixture/issues) if you encounter issues that are not covered by these release notes.
@@ -75,6 +75,7 @@ The following is an overview of the breaking changes in AutoFixture 3.0. After t
 * [CreateAnonymous is now Create](#create-anonymous)
 * [Numbers are random](#random-numbers)
 * [DateTimes are random](#random-datetimes)
+* [chars are random](#random-chars)
 * [ISpecimenBuilderComposer no longer exists](#ispecimen-builder-composer)
 * [SemanticComparison now only ships in its own NuGet package](#semantic-comparison)
 * [AutoFixture now requires .NET 4.0](#dot-net-4)
@@ -135,7 +136,6 @@ var f = fixture.CreateAnonymous<float>();
 
 After applying the customization, numbers are now created in the range of [-100, 100]. However, when requesting more numbers than the range size the range is automatically changed to [101, 255].
 
-
 ## <a id="random-datetimes"></a>DateTimes are random
 Just like numbers, `DateTime` instances are now generated randomly, in the interval of 2 years in the past to 2 years into the future, from the date a test is executed. The reasoning is that a good default Equivalance Set for dates (and times) consists of dates in close proximity with the present. Most systems should be able to handle such 'current' dates.
 
@@ -157,6 +157,15 @@ or, if you want the really old behaviour from AutoFixture 2.1 and before:
 
 ```csharp
 var fixture = new Fixture().Customize(new CurrentDateTimeCustomization());
+```
+
+## <a id="random-chars"></a>chars are random
+Just like numbers and `DateTime` instances, `char` values are now generated randomly in the range of printable ASCII characters ['!', '~'].
+
+In case you need to re-apply the 2.x behavior for `char` instances, this is possible:
+
+```csharp
+fixture.Customizations.Add(new CharSequenceGenerator());
 ```
 
 ## <a id="ispecimen-builder-composer"></a>ISpecimenBuilderComposer no longer exists
