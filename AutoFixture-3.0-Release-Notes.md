@@ -12,7 +12,7 @@ That may be true, but on the other hand, if you want to stay current with AutoFi
 We realize that this may be painful, although we've gone to great lengths to minimize the impact of the breaking changes. Still, the last breaking change introduced to AutoFixture was more than a year ago, and we have no plans of introducing new breaking changes in the near future.
 
 ## Where do I get it?
-Right now AutoFixture 3.0 is undergoing a short beta period, so it's not yet available via normal channels. Instead, a [special build is available from Ge.tt](http://ge.tt/5KYH0PX/v/0?c). The download is a single .zip file with a collection of NuGet package files (one per AutoFixture NuGet package). The version of all NuGet package files and assemblies is 3.0.1. [Read this](http://stackoverflow.com/q/10240029/126014) if you need help installing a NuGet package from a local directory.
+AutoFixture is available on [NuGet](http://nuget.org), as it has always been. If you need a .zip file with all the binaries, you can also get it at the old [AutoFixture CodePlex site](http://teamcity.codebetter.com/project.html?projectId=project129).
 
 ### Please provide feedback
 If you decide to take the limited beta for a spin, [please provide feedback](https://github.com/AutoFixture/AutoFixture/issues) if you encounter issues that are not covered by these release notes.
