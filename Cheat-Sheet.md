@@ -4,7 +4,7 @@ This page contains short code snippets that demonstrate AutoFixture features. Al
     
 ## Completely Anonymous String ##
 
-    var anonymousText = fixture.Create<string>();
+    var anonymousText = fixture.CreateAnonymous<string>();
 
 ### Sample Result ###
 
@@ -16,7 +16,7 @@ http://blog.ploeh.dk/2009/04/02/CreatingStringsWithAutoFixture.aspx
 
 ## Seeded String ##
 
-    var anonymousName = fixture.Create("Name");
+    var anonymousName = fixture.CreateAnonymous("Name");
 
 ### Sample Result ###
 
@@ -28,7 +28,7 @@ http://blog.ploeh.dk/2009/04/02/CreatingStringsWithAutoFixture.aspx
 
 ## Anonymous Number ##
 
-    int anonymousNumber = fixture.Create<int>();
+    int anonymousNumber = fixture.CreateAnonymous<int>();
 
 ### Sample Result ###
 
@@ -41,7 +41,7 @@ http://blog.ploeh.dk/2009/04/03/CreatingNumbersWithAutoFixture.aspx
 ## Complex Type ##
 
     var anonymousParent =
-        fixture.Create<ComplexParent>();
+        fixture.CreateAnonymous<ComplexParent>();
         
 ### Sample Result ###
 
@@ -70,7 +70,7 @@ http://blog.ploeh.dk/2009/04/23/DealingWithTypesWithoutPublicConstructors.aspx
 ## Replaced Default Algorithm ##
 
     fixture.TypeMappings[typeof(string)] = s => "fnaah";
-    string result = fixture.Create<string>();
+    string result = fixture.CreateAnonymous<string>();
 
 ### Sample Result ###
 
@@ -136,7 +136,7 @@ http://blog.ploeh.dk/2009/05/11/AnonymousSequencesWithAutoFixture.aspx
 
     var mc = fixture.Build<MyClass>()
         .With(x => x.MyText, "Ploeh")
-        .Create();
+        .CreateAnonymous();
 
 ### Sample Result ###
 
@@ -151,7 +151,7 @@ http://blog.ploeh.dk/2009/06/01/SettingPropertyValuesWhileBuildingAnonymousVaria
 
     var sut = fixture.Build<Vehicle>()
         .OmitAutoProperties()
-        .Create();
+        .CreateAnonymous();
 
 ### Sample Result ###
 
@@ -167,7 +167,7 @@ http://blog.ploeh.dk/2009/07/23/DisablingAutoPropertiesInAutoFixture.aspx
 
     var person = fixture.Build<Person>()
         .Without(p => p.Spouse)
-        .Create();
+        .CreateAnonymous();
 
 ### Sample Result ###
 
@@ -182,11 +182,11 @@ http://blog.ploeh.dk/2009/08/17/OmittingOnlyCertainPropertiesWithAutoFixture.asp
 
 ## Perform Action ##
 
-    var mc = fixture.Create<MyClass>();
+    var mc = fixture.CreateAnonymous<MyClass>();
     var mvm = fixture.Build<MyViewModel>()
         .Do(x => x.AvailableItems.Add(mc))
         .With(x => x.SelectedItem, mc)
-        .Create();
+        .CreateAnonymous();
 
 ### Sample Result ###
 
@@ -201,11 +201,11 @@ http://blog.ploeh.dk/2009/08/25/DoRedux.aspx
 
 ## Customize Type ##
 
-    var mc = fixture.Create<MyClass>();
+    var mc = fixture.CreateAnonymous<MyClass>();
     fixture.Customize<MyViewModel>(ob => ob
         .Do(x => x.AvailableItems.Add(mc))
         .With(x => x.SelectedItem, mc));
-    var mvm = fixture.Create<MyViewModel>();
+    var mvm = fixture.CreateAnonymous<MyViewModel>();
 
 ### Sample Result ###
 
@@ -270,7 +270,7 @@ http://www.nikosbaxevanis.com/bonus-bits/2011/08/combining-xunit-data-theories.h
 Add a reference to assembly *Ploeh.AutoFixture.AutoMoq*.
 
     fixture.Customize(new AutoMoqCustomization());
-    var result = fixture.Create<IInterface>();
+    var result = fixture.CreateAnonymous<IInterface>();
 
 ### Sample Result ###
 
