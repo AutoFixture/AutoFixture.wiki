@@ -15,7 +15,7 @@ So what is a *request?* Technically, it can be *any* object, but in the *typical
 
 The AutoFixture kernel is built around a chain of ISpecimenBuilder instances, typically encapsulated in a CompositeSpecimenBuilder. When we invoke the Create method, a CompositeSpecimenBuilder will invoke the Create method of all its contained builders until one of them provides a specimen. At this point the request is considered to be satisfied, and the rest of the builders are ignored. The created specimen is returned to the caller.
 
-It is important to notice that *null* is considered a valid specimen, so to signal that it cannot satisfy a request, a Specimen Builder must return an instance of the NoSpecim signal type:
+It is important to notice that *null* is considered a valid specimen, so to signal that it cannot satisfy a request, a Specimen Builder must return an instance of the NoSpecimen signal type:
 
     return new NoSpecimen(request);
     
