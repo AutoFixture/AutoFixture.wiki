@@ -1,6 +1,6 @@
 ### Where can I read more about AutoFixture?
 
-Currently, [ploeh blog](http://blog.ploeh.dk/CategoryView,category,AutoFixture.aspx) serves as documentation repository for AutoFixture.
+Currently, [ploeh blog](http://blog.ploeh.dk/CategoryView,category,AutoFixture.aspx) serves as documentation repository for AutoFixture. Notice though the [breaking changes](https://github.com/AutoFixture/AutoFixture/wiki/AutoFixture-3.0-Release-Notes#wiki-create-anonymous) introduced in AutoFixture 3.x
 
 ### What is the difference between AutoFixture and Pex? Both projects seem to focus on auto-generating test input. ###
 
