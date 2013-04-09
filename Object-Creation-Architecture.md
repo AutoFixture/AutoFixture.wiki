@@ -9,7 +9,7 @@ To request a specimen we invoke the Create method from the ISpecimenBuilder inte
         object Create(object request, ISpecimenContext context);
     }
 
-So what is a *request?* Technically, it can be *any* object, but in the *typical scenario* it's a Type instance. When we invoke the CreateAnonymous<T> or CreateMany<T> extension methods, they eventually end up invoking the Create method with typeof(T) as the request. However, it should be pointed out that although this is the typical scenario, it may result in lots of subsidiary requests for other instances, such as PropertyInfo, ParameterInfo or completely custom types. As long as at least one ISpecimenBuilder can handle the request, the request is considered valid.
+So what is a *request?* Technically, it can be *any* object, but in the *typical scenario* it's a Type instance. When we invoke the `Create<T>` or `CreateMany<T>` extension methods, they eventually end up invoking the Create method with typeof(T) as the request. However, it should be pointed out that although this is the typical scenario, it may result in lots of subsidiary requests for other instances, such as PropertyInfo, ParameterInfo or completely custom types. As long as at least one ISpecimenBuilder can handle the request, the request is considered valid.
 
 ## Handling Requests
 
