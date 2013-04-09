@@ -28,7 +28,7 @@ It's entirely possible, and not particularly uncommon, to use AutoFixture togeth
 
 The short answer is *No, AutoFixture is not a Dependency Injection (DI) Container*.
 
-The CreateAnonymous methods are used to create [Anonymous Variables](http://blogs.msdn.com/ploeh/archive/2008/11/17/anonymous-variables.aspx) based on a relatively simple Reflection-based algorithm. In many cases, AutoFixture can automatically figure out how to create an instance of a requested type, but in some cases, this is not possible - e.g. if a required input variable is of a type that doesn't have a public constructor (such as an interface).
+The `Create` methods are used to create [Anonymous Variables](http://blogs.msdn.com/ploeh/archive/2008/11/17/anonymous-variables.aspx) based on a relatively simple Reflection-based algorithm. In many cases, AutoFixture can automatically figure out how to create an instance of a requested type, but in some cases, this is not possible - e.g. if a required input variable is of a type that doesn't have a public constructor (such as an interface).
 
 In the case where AutoFixture fails to create an instance because one or more of the dependent types don't have a public constructor, the Register method can be used to specify a custom function that creates an instance that is compatible with that type - e.g. a concrete implementation of an interface.
 
