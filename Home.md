@@ -6,9 +6,9 @@ AutoFixture is designed around a very general and extensible kernel, specialized
 
 ## Development ##
 
-AutoFixture is currently being developed in C# on .NET 3.5 using Visual Studio 2010 with [xUnit.net](http://xunit.codeplex.com/) as the unit testing framework. So far, all development has been done with TDD so there is a pretty high degree of code coverage, and it would be preferable to keep it that way.
+AutoFixture is currently being developed in C# on .NET 4 using Visual Studio 2010 or 2012 with [xUnit.net](http://xunit.codeplex.com/) as the unit testing framework. So far, all development has been done with TDD so there is a pretty high degree of code coverage, and it would be preferable to keep it that way.
 
-All binaries (such as xUnit.net) are included as binaries in the source control repository under the \Lib folder. All additional binaries not part of .NET 3.5 must go there as well, so that it would be possible to pull down the repository and immediately be able to compile and run all tests.
+All binaries (such as xUnit.net) are included as binaries in the source control repository under the \Lib folder. All additional binaries not part of .NET 4 must go there as well, so that it would be possible to pull down the repository and immediately be able to compile and run all tests.
 
 There are several different targeted solutions to be found under the \Src folder, but be aware that the final verification step before pushing to the repository is to successfully run all the unit tests in the BuildRelease.ps1 file.
 
