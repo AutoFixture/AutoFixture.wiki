@@ -12,7 +12,7 @@ The Customize<T> method of Fixture itself uses this structure to customize the i
 
 ## Residue Collectors ##
 
-There are requests that a Fixture instance cannot satisfy. As an example, a request for an interface type cannot be satisfied because an interface has no public constructors. Added an ISpecimenBuilder instance to the ResidueCollectors collection gives that Specimen Builder a chance to handle such residue before Fixture throws an exception. The optional [AutoMoq extension](http://blog.ploeh.dk/2010/08/19/AutoFixtureAsAnAutomockingContainer.aspx), for instance, is implemented with a custom Residue Collector that handle requests for interfaces by returning a mock of that interface.
+There are requests that a Fixture instance cannot satisfy. As an example, a request for an interface type cannot be satisfied because an interface has no public constructors. Adding an ISpecimenBuilder instance to the ResidueCollectors collection gives that Specimen Builder a chance to handle such residue before Fixture throws an exception. The optional [AutoMoq extension](http://blog.ploeh.dk/2010/08/19/AutoFixtureAsAnAutomockingContainer.aspx), for instance, is implemented with a custom Residue Collector that handle requests for interfaces by returning a mock of that interface.
 
 ## Behaviors ##
 
