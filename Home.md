@@ -22,7 +22,7 @@ AutoFixture is set for Continuous Integration on [http://teamcity.codebetter.com
 
 ## Specifics ##
 
-Detailed treatments of specific topics can typically be found on [ploeh blog](http://blog.ploeh.dk/CategoryView,category,AutoFixture.aspx) as well.
+Detailed treatments of specific topics can typically be found on [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref) as well.
 
 ## See Also ##
 
