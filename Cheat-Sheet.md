@@ -296,6 +296,7 @@ Additionally, *class mocks* will have their fields and sealed properties set.
 * Note that `AutoMoqCustomization` overrides the default behavior for collections (`List`/`Array`/`IEnumerable<T>`), though  one can 'reinstate' that by adding a `MultipleCustomization` in front of it as discussed in [the Ordering article](http://blog.ploeh.dk/2012/07/31/TheOrderOfAutoFixtureCustomizationsMatter.aspx))
 * Due to a limitation in Moq, `AutoConfiguredMoqCustomization` is not able to setup methods with `ref` parameters.
 * `AutoConfiguredMoqCustomization` does not configure generic methods either. You can, however, easily set these up using the `ReturnsUsingFixture` extension method:
+
         converter.Setup(x => x.Convert<double>("10.0"))
                  .ReturnsUsingFixture(fixture);
 
