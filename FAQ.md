@@ -1,6 +1,6 @@
 ### Where can I read more about AutoFixture?
 
-Currently, [ploeh blog](http://blog.ploeh.dk/CategoryView,category,AutoFixture.aspx) serves as documentation repository for AutoFixture. Notice though the [breaking changes](https://github.com/AutoFixture/AutoFixture/wiki/AutoFixture-3.0-Release-Notes#wiki-create-anonymous) introduced in AutoFixture 3.x
+Currently, [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref) serves as documentation repository for AutoFixture. Notice though the [breaking changes](https://github.com/AutoFixture/AutoFixture/wiki/AutoFixture-3.0-Release-Notes#wiki-create-anonymous) introduced in AutoFixture 3.x
 
 Short code snippets that demonstrate AutoFixture features can be found in [Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
 
