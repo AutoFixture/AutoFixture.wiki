@@ -1,17 +1,17 @@
-AutoFixture is built around a very extensible kernel. This kernel can be composed from a wide variety of components to provide object creation services, but the default specialization is implemented in the `Fixture` class, which is the class you typically to use to create Specimens (auto-generated values aka [Anonymous Variables](http://blogs.msdn.com/b/ploeh/archive/2008/11/17/anonymous-variables.aspx)):
+AutoFixture is built around a very extensible kernel. Elements of the kernel can be composed of a wide variety of granular components to provide arbitrary object creation services, but the **default** specialization is the `Fixture` class, which what you typically use to `Create` auto-generated values (aka Specimens, [Anonymous Variables](http://blogs.msdn.com/b/ploeh/archive/2008/11/17/anonymous-variables.aspx)):
 
     var fixture = new Fixture();
-    var inputValue = fixture.Create<string>();
+    var value = fixture.Create<string>();
     
 The `Fixture` class is defined in the `Ploeh.AutoFixture` namespace, and unless you explicitly need to extend the kernel, you should only need to import this namespace. The kernel, on the other hand, is implemented in the `Ploeh.AutoFixture.Kernel` namespace. The `Fixture` class implements the appropriate kernel interface that enables it to create Specimens.
 
-# Fixture high level layout
+# Fixture high-level layout
 
-The Fixture class is a specialization that composes the components of the kernel in a very specific way to implement the features and behavior of AutoFixture as shown on this illustration:
+The `Fixture` class is a specialization that packages the components of the kernel in a very specific way to implement the features and behavior of AutoFixture as shown on this illustration:
 
 <a href="http://i3.codeplex.com/Download?ProjectName=autofixture&DownloadId=157006" style="display: inline;"><img height="50%" src="http://i3.codeplex.com/Download?ProjectName=autofixture&DownloadId=157006" style="display: block; margin-left: auto; margin-right: auto;" /></a>
 
-When you create a Fixture instance using the default constructor it prepares a set of Specimen Builders called the *engine parts*, corresponding to the middle block of the illustration. These Specimen Builders contain logic that handles well-known primitive types such as integers and strings, as well as a set of components that use Reflection to instantiate complex types via their constructors.
+When you create a `Fixture` instance using the default constructor it prepares a set of Specimen Builders called the *engine parts*, corresponding to the middle block of the illustration. These Specimen Builders contain logic that handles well-known primitive types such as integers and strings, as well as a set of components that use Reflection to instantiate complex types via their constructors.
 
 ## Customizations
 
