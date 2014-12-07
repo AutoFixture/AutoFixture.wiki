@@ -4,17 +4,17 @@ Currently, [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref) serves a
 
 Short code snippets that demonstrate AutoFixture features can be found in [Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
 
-### What is the difference between AutoFixture and Pex? Both projects seem to focus on auto-generating test input. ###
+### What is the difference between AutoFixture and Pex? Both projects seem to focus on auto-generating test input.
 
-AutoFixture creates test input for unit tests. That seems to fit the description of [Pex](http://research.microsoft.com/en-us/projects/pex/) pretty well, but despite this superficial similarity, the purpose of these two techonologies is very different.
+AutoFixture creates test input for unit tests. That seems to fit the description of [Pex](http://research.microsoft.com/en-us/projects/pex/) pretty well, but despite this superficial similarity, the purposes of the two technologies are very different.
 
-The purpose of AutoFixture is to create auto generated variables ( previously known as [Anonymous Variables](http://blogs.msdn.com/ploeh/archive/2008/11/17/anonymous-variables.aspx) ) while saving you the trouble of doing this manually. It is mainly supposed to be used for Test-Driven Development (TDD), where each test case typically focuses on a single, happy path through the System Under Test (SUT). An underlying tenet of AutoFixture is that although a created auto generated Variable is unknown at design-time, it is supposed to always take a value that causes the same code path to be exercised every time the test case is executed.
+The purpose of AutoFixture is to create auto generated variables (formerly known as [Anonymous Variables](http://blogs.msdn.com/ploeh/archive/2008/11/17/anonymous-variables.aspx)) to save you the trouble of doing this manually. It is primarily intended to be used for Test-Driven Development (TDD), where each test case typically focuses on a single path through the System Under Test (SUT). An underlying tenet of AutoFixture is that although the value of an auto generated variable is unknown at design-time, it is intended to always receive a value that causes the same code path to be exercised every time the test case is executed.
 
-In contrast, Pex focuses on auto-generating a set of test input that in total will exercise every possible permutation of code paths through the SUT. Its main value lies in Quality Assurance (QA) testing, not in TDD.
+In contrast, Pex focuses on auto-generating a set of test input that, as an overall set, will exercise every possible permutation of code paths through the SUT. Its main role lies in Quality Assurance (QA) testing, not in TDD.
 
-It would make sense to use a combination of AutoFixture and Pex by using AutoFixture for TDD, and then subsequently Pex for QA.
+It can make sense to use a combination of AutoFixture and Pex by using AutoFixture for TDD, and then subsequently Pex for QA.
 
-### Is AutoFixture a Dynamic Mock library? It has generic Create methods that seem to 'magically' be able to create instances of a specified type.###
+### Is AutoFixture a Dynamic Mock library? It has generic `Create` methods that seem to 'magically' be able to create instances of a specified type.
 
 Although there are some superficial API similarities between AutoFixture and, say, Rhino Mocks, the purpose and constraints are different.
 
@@ -22,22 +22,22 @@ AutoFixture uses Reflection to create 'well-behaved' instances of public types. 
 
 In contrast, most Dynamic Mock libraries derive from known types to override the behavior of virtual members. Their purpose is to perform Behavior Verification of the System Under Test (SUT).
 
-Most Dynamic Mock libraries can only mock interfaces and virtual (including abstract) members of unsealed types. AutoFixture doesn't care whether a type is sealed or not, or whether its members are virtual, but it only deals with the public API of the type - as long as the type has a public constructor, it can create an instance if that constructor's arguments can also be created by AutoFixture (recursively).
+Most Dynamic Mock libraries can only mock interfaces and virtual (including abstract) members of unsealed types. AutoFixture doesn't care whether a type is sealed or not, or whether its members are virtual, however it only deals with the public API of the type; as long as the type has a public constructor, it can create an instance if that constructor's arguments can also be created by AutoFixture (recursively).
 
-It's entirely possible, and not particularly uncommon, to use AutoFixture together with a Dynamic Mock library, where AutoFixture is used to create auto generated variables ( previously known as [Anonymous Variables](http://blogs.msdn.com/ploeh/archive/2008/11/17/anonymous-variables.aspx) ) that will used in the test, and a Dynamic Mock library is used to verify the behavior of the SUT - often by expecting behavior that involves the Variables previously generated by AutoFixture. While this can be configured by hand, [AutoFixture can also be turned into an auto-mocking container](http://blog.ploeh.dk/2010/08/19/AutoFixtureAsAnAutomockingContainer.aspx).
+It's entirely possible, and not particularly uncommon, to use AutoFixture together with a Dynamic Mock library, where AutoFixture is used to create auto generated variables (formerly known as [Anonymous Variables](http://blogs.msdn.com/ploeh/archive/2008/11/17/anonymous-variables.aspx)) that will used in the test, and then employ a Dynamic Mock library to verify the behavior of the SUT - often by expecting behavior that involves the Variables previously generated by AutoFixture. While this can be configured by hand, [AutoFixture can also be turned into an auto-mocking container](http://blog.ploeh.dk/2010/08/19/AutoFixtureAsAnAutomockingContainer.aspx).
 
-### Is AutoFixture a Dependency Injection Container? It has generic Create and Register methods. ###
+### Is AutoFixture a Dependency Injection Container? It has generic `Create` and `Register` methods...
 
 The short answer is *No, AutoFixture is not a Dependency Injection (DI) Container*.
 
-The `Create` methods are used to create auto generated variables ( previously known as [Anonymous Variables](http://blogs.msdn.com/ploeh/archive/2008/11/17/anonymous-variables.aspx) ) based on a relatively simple Reflection-based algorithm. In many cases, AutoFixture can automatically figure out how to create an instance of a requested type, but in some cases, this is not possible - e.g. if a required input variable is of a type that doesn't have a public constructor (such as an interface).
+The `Create` methods are used to create auto generated variables (formerly known as [Anonymous Variables](http://blogs.msdn.com/ploeh/archive/2008/11/17/anonymous-variables.aspx)) based on a relatively simple Reflection-based algorithm. In many cases, AutoFixture can automatically figure out how to create an instance of a requested type, but in some cases, this is not possible - e.g. if a required input is of a type that doesn't have a public constructor (such as an interface).
 
-In the case where AutoFixture fails to create an instance because one or more of the dependent types don't have a public constructor, the Register method can be used to specify a custom function that creates an instance that is compatible with that type - e.g. a concrete implementation of an interface.
+In the case where AutoFixture would be unable to `Create` an instance because one or more of the dependent types don't have a public constructor, the `Register` method can be used to specify a custom function that can create an instance that is compatible with that type - e.g. a concrete implementation of an interface.
 
 In such cases, you could argue that AutoFixture acts as its own micro-Container, but its purpose is not to be a general-purpose DI Container.
 
-### Does AutoFixture require MSTest or xUnit.net? ###
+### Does AutoFixture require MSTest, NUnit or xUnit.net?
 
 No.
 
-Although some examples use MSTest or xUnit.net, AutoFixture is built on the core BCL and has no dependencies outside of .NET 3.5. It was originally developed with MSTest, but later migrated to xUnit.net.
+Although some examples use MSTest or xUnit.net, AutoFixture is built on the core BCL and has no dependencies outside of the .NET 4 BC. It's codebase was originally developed with MSTest, but the tests within it were later migrated to xUnit.net.
