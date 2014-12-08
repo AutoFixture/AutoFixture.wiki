@@ -1,12 +1,7 @@
-These pages provide the overall documentation for AutoFixture.
-
-[FAQ](https://github.com/AutoFixture/AutoFixture/wiki/FAQ)
-
-[Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
-
-## Internal Architecture
-
-AutoFixture is designed around a very general and extensible kernel, with the standard interface represented by the `Fixture` class. The architecture and extensibility points are described on the [Internal Architecture](https://github.com/AutoFixture/AutoFixture/wiki/Internal-Architecture) page.
+These pages provide the key documentation for AutoFixture: 
+* High level questions are covered in the [FAQ](https://github.com/AutoFixture/AutoFixture/wiki/FAQ)
+* Quick samples of common tasks live in the [Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
+* AutoFixture is designed around a very general and extensible kernel, with the standard interface represented by the `Fixture` representing an opinionated Facade. The architecture and extensibility points are described in [Internal Architecture](https://github.com/AutoFixture/AutoFixture/wiki/Internal-Architecture).
 
 ## Contributing 
 
