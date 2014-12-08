@@ -2,6 +2,7 @@ These pages provide the key documentation for AutoFixture:
 * High level questions are covered in the [FAQ](https://github.com/AutoFixture/AutoFixture/wiki/FAQ)
 * Quick samples of common tasks live in the [Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
 * AutoFixture is designed around a very general and extensible kernel, with the standard interface represented by the `Fixture` representing an opinionated Facade. The architecture and extensibility points are described in [Internal Architecture](https://github.com/AutoFixture/AutoFixture/wiki/Internal-Architecture).
+* Version 3 included some key breaking changes; see [Version History](https://github.com/AutoFixture/AutoFixture/wiki/Version-History)
 
 ## Contributing 
 
