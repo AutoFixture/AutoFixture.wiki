@@ -28,7 +28,6 @@ AutoFixture is set for Continuous Integration on [http://teamcity.codebetter.com
 
 There are extensive articles on [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref) covering varying aspects directly and indirectly related to AutoFixture's design. Other resources:
 
-* [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref)
 * [Nikos Baxevanis' blog](http://nikosbaxevanis.com/categories/autofixture)
 * [Enrico Campidoglio's blog] (http://megakemp.com/tag/autofixture)
 * [Gert Jansen van Rensburg's blog](http://gertjvr.wordpress.com/category/autofixture)
