@@ -1,12 +1,16 @@
 These pages provide the overall documentation for AutoFixture.
 
-## Architecture ##
+[FAQ](https://github.com/AutoFixture/AutoFixture/wiki/FAQ)
 
-AutoFixture is designed around a very general and extensible kernel, specialized by the Fixture class. The architecture and extensibility points are described on the [Architecture](https://github.com/AutoFixture/AutoFixture/wiki/Architecture) page.
+[Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
 
-## Development ##
+## Internal Architecture
 
-AutoFixture is currently being developed in C# on .NET 4 using Visual Studio 2010 or 2012 with [xUnit.net](http://xunit.codeplex.com/) as the unit testing framework. So far, all development has been done with TDD so there is a pretty high degree of code coverage, and it would be preferable to keep it that way.
+AutoFixture is designed around a very general and extensible kernel, with the standard interface represented by the `Fixture` class. The architecture and extensibility points are described on the [Internal Architecture](https://github.com/AutoFixture/AutoFixture/wiki/Internal-Architecture) page.
+
+## Contributing 
+
+AutoFixture is currently being developed in C# on .NET 4 using Visual Studio 2010/2/3 with [xUnit.net](http://xunit.codeplex.com/) as the unit testing framework. So far, all development has been done with TDD so there is a pretty high degree of code coverage, and it would be preferable to keep it that way.
 
 All binaries (such as xUnit.net) are included as binaries in the source control repository under the \Lib folder. All additional binaries not part of .NET 4 must go there as well, so that it would be possible to pull down the repository and immediately be able to compile and run all tests.
 
@@ -20,16 +24,12 @@ If you consistently supply code of a high standard, you will eventually be grant
 
 AutoFixture is set for Continuous Integration on [http://teamcity.codebetter.com/project.html?projectId=project129&tab=projectOverview](http://teamcity.codebetter.com/project.html?projectId=project129&tab=projectOverview). The latest build (including strong names) can be downloaded from there, but Continuous Delivery is also enabled, which means that the latest build is also automatically published on CodePlex and NuGet.
 
-## Specifics ##
+## Specifics
 
-Detailed treatments of specific topics can typically be found on [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref) as well.
+There are extensive articles on [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref) covering varying aspects directly and indirectly related to AutoFixture's design. Other resources:
 
-## See Also ##
-
-[FAQ](https://github.com/AutoFixture/AutoFixture/wiki/FAQ)
-
-[Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
-
-[Fixture Class Structure](https://github.com/AutoFixture/AutoFixture/wiki/Fixture-Class-Structure)
-
-[Latest Release Notes](https://github.com/AutoFixture/AutoFixture/wiki/AutoFixture-3.0-Release-Notes)
+* [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref)
+* [Nikos Baxevanis' blog](http://nikosbaxevanis.com/categories/autofixture)
+* [Enrico Campidoglio's blog] (http://megakemp.com/tag/autofixture)
+* [Gert Jansen van Rensburg's blog](http://gertjvr.wordpress.com/category/autofixture)
+* [Questions on Stack Overflow](http://stackoverflow.com/questions/tagged/autofixture)
