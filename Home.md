@@ -14,8 +14,8 @@ AutoFixture is set for Continuous Integration on [http://teamcity.codebetter.com
 
 ## Getting help
 
-The primary way to find answers is [via the AutoFixture tag on Stack Overflow](http://stackoverflow.com/tags/autofixture) - you'll find an active community of users (and contributors) there with good excellent response times (and there is also a pretty complete [back catalog of questions](http://stackoverflow.com/questions/tagged/autofixture))
-* [Questions on Stack Overflow]()
+The primary way to find answers is [via the AutoFixture tag on Stack Overflow](http://stackoverflow.com/tags/autofixture) - you'll find an active community of users (and contributors) there with excellent response times.
+* [Questions on Stack Overflow](http://stackoverflow.com/questions/tagged/autofixture)
 
 ## Detailed articles
 
