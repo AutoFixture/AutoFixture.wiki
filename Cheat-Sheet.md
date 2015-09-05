@@ -69,12 +69,12 @@ http://blog.ploeh.dk/2009/04/23/DealingWithTypesWithoutPublicConstructors.aspx
 
 ## Replaced Default Algorithm ##
 
-    fixture.TypeMappings[typeof(string)] = s => "fnaah";
+    fixture.Register<string>(() => "ploeh");
     string result = fixture.Create<string>();
 
 ### Sample Result ###
 
-string: "fnaah"
+string: "ploeh"
 
 ### More Information ###
 
