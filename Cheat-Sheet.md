@@ -32,11 +32,11 @@ http://blog.ploeh.dk/2009/04/02/CreatingStringsWithAutoFixture.aspx
 
 ### Sample Result ###
 
-int: 1, followed by 2, then by 3, etc.
+int: 27, followed by 9, then by 171, etc.
 
 ### More Information ###
 
-http://blog.ploeh.dk/2009/04/03/CreatingNumbersWithAutoFixture.aspx
+https://github.com/AutoFixture/AutoFixture/wiki/Version-History#numbers-are-random
 
 ## Complex Type ##
 
