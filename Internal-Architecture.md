@@ -50,7 +50,7 @@ The AutoFixture kernel is built around a chain of `ISpecimenBuilder` instances, 
 
 It is important to note that *null* is considered a valid specimen, so to signal that it cannot satisfy a request, a Specimen Builder must return an instance of the NoSpecimen signal type:
 
-    return new NoSpecimen(request);
+    return new NoSpecimen();
     
 Any other returned value (including *null*) is considered a valid specimen, which terminates the Chain of Responsibility and returns the specimen.
 
