@@ -4,6 +4,9 @@ Currently, [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref) serves a
 
 Short code snippets that demonstrate AutoFixture features can be found in [Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
 
+You can find generated API documentation version 3.16.5 ( unfortunately not the latest ) at 
+http://www.nudoq.org/#!/Projects/AutoFixture
+
 ### What is the difference between AutoFixture and Pex? Both projects seem to focus on auto-generating test input.
 
 AutoFixture creates test input for unit tests. That seems to fit the description of [Pex](http://research.microsoft.com/en-us/projects/pex/) pretty well, but despite this superficial similarity, the purposes of the two technologies are very different.
