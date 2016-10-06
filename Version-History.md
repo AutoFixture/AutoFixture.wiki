@@ -23,7 +23,7 @@ If you decide to take the limited beta for a spin, [please provide feedback](htt
 The following is an overview of the new features in AutoFixture 3.0. After the initial list, each new feature is described in more detail under its own headline.
 * [Fixture can now resolve itself](#fixture-resolve)
 * [Iterators are stable and finite by default](#stable-finite-sequence)
-* [Various collections are filled by default](#multiples)
+* [Various collections are filled by default](#various-collections-are-filled-by-default)
 * [Default URI scheme is now "http"](#http-scheme)
 
 ## Fixture can now resolve itself<a id="fixture-resolve"></a>
@@ -48,7 +48,7 @@ In AutoFixture 2.x, [enumerables were dynamic by design](http://blog.ploeh.dk/20
 
 Thus, the `StableFiniteSequenceCustomization` is now redundant.
 
-## <a id="multiples"></a>Various collections are filled by default
+## <a id="various-collections-are-filled-by-default"></a>Various collections are filled by default
 In AutoFixture 2.x, [collections were empty by default](http://blog.ploeh.dk/2011/02/08/CreatingGeneralPopulatedListsWithAutoFixture.aspx). More specifically, concrete collections such as `List<T>`, `Collection<T>`, arrays, etc. would be created, but tend to be empty. Abstract 'collections' such as `IList<T>`, `IEnumerable<T>`, `ICollection<T>` wouldn't be created at all, because a default Fixture can't resolve interface types.
 
 In AutoFixture 3.0, a default `Fixture` instance resolves and populates such collection types. Thus, the `MultipleCustomization` is now redundant.
