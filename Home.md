@@ -24,5 +24,5 @@ There are extensive articles on [ploeh blog](http://blog.ploeh.dk/tags.html#Auto
 Other resources:
 
 * [Nikos Baxevanis' blog](http://nikosbaxevanis.com/categories/autofixture)
-* [Enrico Campidoglio's blog] (http://megakemp.com/tag/autofixture)
+* [Enrico Campidoglio's blog](http://megakemp.com/tag/autofixture)
 * [Gert Jansen van Rensburg's blog](http://gertjvr.wordpress.com/category/autofixture)
