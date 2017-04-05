@@ -43,4 +43,4 @@ In such cases, you could argue that AutoFixture acts as its own micro-Container,
 
 No.
 
-Although some examples use MSTest or xUnit.net, AutoFixture is built on the core BCL and has no dependencies outside of the .NET 4 BC. It's codebase was originally developed with MSTest, but the tests within it were later migrated to xUnit.net.
+Although some examples use MSTest or xUnit.net, AutoFixture is built on the core BCL and has no dependencies outside of the .NET 4 BC. Its codebase was originally developed with MSTest, but the tests within it were later migrated to xUnit.net.
