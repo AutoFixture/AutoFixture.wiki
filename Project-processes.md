@@ -14,7 +14,7 @@ When you create a pre-release tag, _always_ end it with a number (__valid__: `v4
 
 # Release process
 
-Release of new versions was automated and happens automatically as soon as a new tag was pushed. It's possible to create a tag using the GitHub UI, therefore the steps are following:
+Deployment of new versions was automated and happens automatically as soon as a new tag was pushed. It's possible to create a tag using the GitHub UI, therefore the steps are following:
 
 1. Review all the changes since the last SemVer tag and evaluate the next version.
 2. Draft a new release using [GitHub UI](https://github.com/AutoFixture/AutoFixture/releases):
