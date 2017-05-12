@@ -26,7 +26,7 @@ Deployment of new versions was automated and happens automatically as soon as a 
 
 3. Press the "Publish Release" button.
 4. Wait for the CI build to finish. Ensure that build finished successfully, so everything was pushed.
-5. Verify that packages with new version were pushed to NuGet.
+5. Verify that new packages were pushed to NuGet.
 
 ----
 Internally, when you push a SemVer tag, the sequence is following:
