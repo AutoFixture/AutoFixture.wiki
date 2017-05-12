@@ -1,0 +1,35 @@
+# About
+
+This guide documents some internal processes, so they are shared across all the AutoFixture project members.
+
+# Versioning
+
+Currently the repository state is used calculate the current product version. Later during the build this version is applied to all the projects (e.g. `AssemblyInfo` files are patched), so the produced artifacts are of the resolved version.
+
+The version calculation logic is based on last tag and number of commits since last tag. If number of commits is zero (meaning that current commit is tagged), only tag information is used. AutoFixture follows the [SemVer 2.0.0](http://semver.org/spec/v2.0.0.html), so only SemVer tags participate in version calculation. A SemVer tag has the following format: `v[Major][Minor][Revision]` (e.g. `v3.50.2`). All other tags are ignored by the version calculation logic.  
+
+__Note!__ In order to not break the version resolution logic, it's recommended to not create non-SemVer tags which might be mistakenly matched as SemVer ones. Therefore, avoid creation of tags starting with `v` character. If it appeared that non-SemVer tag is required, validate that version calculation logic is still not broken.
+
+# Release process
+
+Release of new versions was automated and happens automatically as soon as a new tag was pushed. It's possible to create a tag using the GitHub UI, therefore the steps are following:
+
+1. Review all the changes since the last SemVer tag and evaluate the next version.
+2. Draft a new release using [GitHub UI](https://github.com/AutoFixture/AutoFixture/releases):
+    * fill the "Tag version" field with a new SemVer tag describing a new version. For instance, if the new version should be `3.53.1`, the value should be `v3.53.1`;
+    * pick up the branch or commit that should be tagged. Usually, that is the `master` branch;
+    * fill the title with `Version VERSION`, where `VERSION` is a new version without the `v` prefix (example of title: `Version 3.53.1`);
+    * describe changes in the body;
+    * set the "pre-release" mark if new tag contains a pre-release suffix (e.g. `-beta1`).
+
+3. Press the "Publish Release" button.
+4. Wait for the CI build to finish. Ensure that build finished successfully, so everything was pushed.
+5. Verify that packages with new version were pushed to NuGet.
+
+----
+Internally, when you push a SemVer tag, the sequence is following:
+
+- Tag is pushed.
+- AppVeyor starts a new build with a `tag` trigger.
+- Version calculation logic pick up that tag and use it to calculate the current version.
+- The `PublishNuGetPublic` FAKE target is activated and it pushes all the necessary artifacts to the public NuGet feed.
