@@ -2,9 +2,9 @@
 
 This guide documents some internal processes, so they are shared across all the AutoFixture project members.
 
-# Versioning
+# Version update
 
-Currently the repository state is used calculate the current product version. Later during the build this version is applied to all the projects (e.g. `AssemblyInfo` files are patched), so the produced artifacts are of the resolved version.
+Currently the repository state is used calculate the current product version. Later during the build this version is applied to all the projects (e.g. `AssemblyInfo` files are patched), so the produced artifacts are of the resolved version. This means that manual version update is not required.
 
 The version calculation logic is based on last tag and number of commits since last tag. If number of commits is zero (meaning that current commit is tagged), only tag information is used. AutoFixture follows the [SemVer 2.0.0](http://semver.org/spec/v2.0.0.html), so only SemVer tags participate in version calculation. A SemVer tag has the following format: `v[Major][Minor][Revision]` (e.g. `v3.50.2`). All other tags are ignored by the version calculation logic.  
 
