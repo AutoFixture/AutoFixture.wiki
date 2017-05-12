@@ -1,6 +1,6 @@
 # About
 
-This guide documents some internal processes, so they are shared across all the AutoFixture project members.
+This guide documents some internal project processes, so they are shared across all the AutoFixture project members.
 
 # Version update
 
