@@ -6,9 +6,11 @@ This guide documents some internal project processes, so they are shared across 
 
 Currently the repository state is used calculate the current product version. Later during the build this version is applied to all the projects (e.g. `AssemblyInfo` files are patched), so the produced artifacts are of the resolved version. This means that manual version update is not required.
 
-The version calculation logic is based on last tag and number of commits since last tag. If number of commits is zero (meaning that current commit is tagged), only tag information is used. Only SemVer tags participate in version calculation. A SemVer tag has the following format: `v[Major][Minor][Revision]` (e.g. `v3.50.2`). All other tags are ignored by the version calculation logic.  
+The version calculation logic is based on last tag and number of commits since last tag. If number of commits is zero (meaning that current commit is tagged), only tag information is used. Only SemVer tags participate in version calculation. A SemVer tag has the following format: `v[Major][Minor][Revision][Optional pre-release suffix]` (e.g. `v3.50.2`, `v4.0.0-beta1`, `v4.0.0-rc2`). All other tags are ignored by the version calculation logic.
 
-__Note!__ In order to not break the version resolution logic, it's recommended to not create non-SemVer tags which might be mistakenly matched as SemVer ones. Therefore, avoid creation of tags starting with `v` character. If it appeared that non-SemVer tag is required, validate that version calculation logic is still not broken.
+__Warning!__ In order to not break the version resolution logic, it's recommended to not create non-SemVer tags which might be mistakenly matched as SemVer ones. Therefore, avoid creation of tags starting with `v` character. If it appeared that non-SemVer tag is required, validate that version calculation logic is still not broken.
+
+When you create a pre-release tag, _always_ end it with a number (__valid__: `v4.0.0-beta1`, invalid: `v4.0.0-beta`).
 
 # Release process
 
