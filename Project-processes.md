@@ -4,7 +4,7 @@ This guide documents some internal project processes, so they are shared across 
 
 # Version update
 
-Currently the repository state is used calculate the current product version. Later during the build this version is applied to all the projects (e.g. `AssemblyInfo` files are patched), so the produced artifacts are of the resolved version. This means that manual version update is not required.
+Currently the repository state is used to calculate the current product version. Later during the build this version is applied to all the projects (e.g. `AssemblyInfo` files are patched), so the produced artifacts are of the resolved version. This means that manual version update is not required.
 
 The version calculation logic is based on last tag and number of commits since last tag. If number of commits is zero (meaning that current commit is tagged), only tag information is used. Only SemVer tags participate in version calculation. A SemVer tag has the following format: `v[Major][Minor][Revision][Optional pre-release suffix]` (e.g. `v3.50.2`, `v4.0.0-beta1`, `v4.0.0-rc2`). All other tags are ignored by the version calculation logic.
 
