@@ -18,15 +18,16 @@ Deployment of new versions was automated and happens automatically as soon as a 
 
 1. Review all the changes since the last SemVer tag and evaluate the next version in accordance with [SemVer 2.0.0](http://semver.org/spec/v2.0.0.html).
 2. [Draft](https://github.com/AutoFixture/AutoFixture/releases/new) a new release using [GitHub UI](https://github.com/AutoFixture/AutoFixture/releases):
-    * fill the "Tag version" field with a new SemVer tag describing a new version. For instance, if the new version should be `3.53.1`, the value should be `v3.53.1`;
-    * pick up the branch or commit that should be tagged. Usually, that is the `master` branch;
-    * fill the title with `Version VERSION`, where `VERSION` is a new version without the `v` prefix (example of title: `Version 3.53.1`);
-    * describe changes in the body;
-    * set the "pre-release" mark if new tag contains a pre-release suffix (e.g. `-beta1`).
+    1. fill the "Tag version" field with a new SemVer tag describing a new version. For instance, if the new version should be `3.53.1`, the value should be `v3.53.1`;
+    1. pick up the branch or commit that should be tagged. Usually, that is the `master` branch;
+    1. fill the title with `Version VERSION`, where `VERSION` is a new version without the `v` prefix (example of title: `Version 3.53.1`);
+    1. describe changes in the body;
+    1. set the "pre-release" mark if new tag contains a pre-release suffix (e.g. `-beta1`).
 
 3. Press the "Publish Release" button.
 4. Wait for the CI build to finish. Ensure that build finished successfully, so everything was pushed.
 5. Verify that new packages were pushed to NuGet.
+6. Make a tweet about new release on our [Twitter account](https://twitter.com/autofixture).
 
 ----
 Internally, when you push a SemVer tag, the sequence is following:
