@@ -26,7 +26,7 @@ Deployment of new versions was automated and happens automatically as soon as a 
 
 3. Press the "Publish Release" button.
 4. Wait for the CI build to finish. Ensure that build finished successfully, so everything was pushed.
-5. Verify that new packages were pushed to NuGet.
+5. [Verify](https://www.nuget.org/profiles/AutoFixture) that new packages were pushed to NuGet.
 6. Make a tweet about new release on our [Twitter account](https://twitter.com/autofixture).
 
 ----
