@@ -43,7 +43,7 @@ public class Tests
   
     [Test]
     [InlineAutoDataFixedName(42)]
-    public void VolatileNameTest(int a, string b)
+    public void FixedNameInlineDataTest(int a, string b)
     {
     }
 }
