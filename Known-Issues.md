@@ -2,7 +2,7 @@ This page contains the well known issues with AutoFixture and its integration li
 
 ## Test name strategies for NUnit3
 
-The `AutoData` and `InlineAutoData` attributes shipped with `AutoFixture.NUnit3` glue library could produce unique arguments value per each tests enumeration. Currently NUnit3 test framework doesn't natively support tests with dynamic parameter values (opposed to xUnit which provides such support). Such tests could confuse some of NUnit test runners (e.g. Visual Studio Test Runner, NCrunch) as they are unable to match the tests after discovery and, therefore, run them.
+The `AutoData` and `InlineAutoData` attributes shipped with `AutoFixture.NUnit3` glue library usually produce unique argument values per each test enumeration. Currently NUnit3 test framework doesn't natively support tests with dynamic parameter values (opposed to xUnit which provides such support). Such tests could confuse some of NUnit test runners (e.g. Visual Studio Test Runner, NCrunch) as they are unable to match the tests after discovery and, therefore, run them.
 
 To solve this issue you can specify a test name strategy for the `AutoData` and `InlineAutoData` attributes. To change the strategy, you should derive from the `AutoDataAttribute` or `InlineAutoDataAttribute` classes and set the `TestMethodBuilder` property to required value. Later you should those custom attributes instead of the predefined ones.
 
