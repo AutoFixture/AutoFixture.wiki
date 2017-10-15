@@ -43,8 +43,8 @@ Pull Requests are reviewed by the @AutoFixture/core team members (except @ploeh 
 
 Pull Request may be merged __only if__:
 - It is approved. To consider PR approved it should either:
-    - have at least 2 approvals from the core team members;
-    - have a single approval from any core team member and at least a week of lifetime.
+    - has at least 2 approvals from the core team members;
+    - has a single approval from any core team member and at least a week of lifetime.
 - It doesn't have pending reviews.
 
-This approach should allow all core team members to be aware of a PR and put their opinions before it's merged. On other hand, if most of the maintainers are busy, project will be alive if only a single maintainer is active.
+This approach should allow all core team members to be aware of a PR and put their opinions before it's merged. On other hand, if most of the maintainers are busy, project will be alive if at least a single maintainer is active.
