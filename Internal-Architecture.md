@@ -3,7 +3,7 @@ AutoFixture is built around a very extensible kernel. Elements of the kernel can
     var fixture = new Fixture();
     var value = fixture.Create<string>();
     
-The `Fixture` class is defined in the `Ploeh.AutoFixture` namespace, and unless you explicitly need to extend the kernel, you should only need to import this namespace. The kernel, on the other hand, is implemented in the `Ploeh.AutoFixture.Kernel` namespace. The `Fixture` class implements the appropriate kernel interface that enables it to create Specimens.
+The `Fixture` class is defined in the `AutoFixture` namespace, and unless you explicitly need to extend the kernel, you should only need to import this namespace. The kernel, on the other hand, is implemented in the `AutoFixture.Kernel` namespace. The `Fixture` class implements the appropriate kernel interface that enables it to create Specimens.
 
 # Fixture high-level layout
 
