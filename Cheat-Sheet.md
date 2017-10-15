@@ -220,7 +220,7 @@ http://blog.ploeh.dk/2009/09/22/CustomizingATypesBuilderWithAutoFixture.aspx
 
 ## AutoData Theories ##
 
-Add a reference to assembly *Ploeh.AutoFixture.Xunit*.
+Install `AutoFixture.NUnit*` or `AutoFixture.xUnit*` NuGet package.
 
     [Theory, AutoData]
     public void Test(int primitiveValue, string text)
@@ -238,7 +238,7 @@ http://blog.ploeh.dk/2010/10/08/AutoDataTheoriesWithAutoFixture.aspx
 
 ## Inline AutoData Theories ##
 
-Add a reference to assembly *Ploeh.AutoFixture.Xunit*.
+Install `AutoFixture.NUnit*` or `AutoFixture.xUnit*` NuGet package.
 
     [Theory]
     [InlineAutoData("foo")]
@@ -267,7 +267,7 @@ http://www.nikosbaxevanis.com/bonus-bits/2011/08/combining-xunit-data-theories.h
 
 ## Auto-Mocking with Moq ##
 
-Add a reference to assembly *Ploeh.AutoFixture.AutoMoq*.
+Install `AutoFixture.AutoMoq`NuGet package.
 
     fixture.Customize(new AutoMoqCustomization());
     var result = fixture.Create<IInterface>();
