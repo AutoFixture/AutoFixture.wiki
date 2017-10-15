@@ -11,6 +11,7 @@ For now only two test method builders are available:
 - `FixedNameTestMethodBuilder` - test name includes the placeholders instead of dynamically generated values.
 
 In v3 the default strategy is `VolatileNameTestMethodBuilder`. That was done for the backward compatibility with the existing behavior.
+In v4 the default strategy is `FixedNameTestMethodBuilder. That change has been applied for better compatibility with test runners out-of-the-box.
 
 ### Usage sample
 To use the feature we defined our own `AutoDataFixedName` and `InlineAutoDataFixedName` attributes and used them instead of the default attributes in tests
