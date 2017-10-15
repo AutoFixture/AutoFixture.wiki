@@ -1,10 +1,10 @@
 ### Where can I read more about AutoFixture?
 
-Currently, [ploeh blog](http://blog.ploeh.dk/tags/#AutoFixture-ref) serves as documentation repository for AutoFixture. Notice though the [breaking changes](https://github.com/AutoFixture/AutoFixture/wiki/Version-History#breaking-changes) introduced in AutoFixture 3.x
+Currently, [ploeh blog](http://blog.ploeh.dk/tags/#AutoFixture-ref) serves as documentation repository for AutoFixture.
 
 Short code snippets that demonstrate AutoFixture features can be found in [Cheat Sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet)
 
-You can find generated API documentation version 3.16.5 ( unfortunately not the latest ) at 
+You can find generated API documentation version 3.16.5 (unfortunately not the latest) at 
 http://www.nudoq.org/#!/Projects/AutoFixture
 
 ### What is the difference between AutoFixture and Pex? Both projects seem to focus on auto-generating test input.
@@ -43,4 +43,4 @@ In such cases, you could argue that AutoFixture acts as its own micro-Container,
 
 No.
 
-Although some examples use MSTest or xUnit.net, AutoFixture is built on the core BCL and has no dependencies outside of the .NET 4 BC. Its codebase was originally developed with MSTest, but the tests within it were later migrated to xUnit.net.
+Although some examples use MSTest or xUnit.net, AutoFixture is built on the core BCL and has no dependencies outside of basic framework references/libraries. Its codebase was originally developed with MSTest, but the tests within it were later migrated to xUnit.net.
