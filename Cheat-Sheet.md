@@ -16,6 +16,8 @@ http://blog.ploeh.dk/2009/04/02/CreatingStringsWithAutoFixture.aspx
 
 ## Seeded String ##
 
+Install `AutoFixture.SeedExtensions` NuGet package to access overloads with a seed.
+
     var generatedTextWithPrefix = fixture.Create("Name");
 
 ### Sample Result ###
