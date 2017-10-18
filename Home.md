@@ -4,6 +4,7 @@ These pages provide the key documentation for AutoFixture:
 * AutoFixture is designed around a very general and extensible kernel, with the standard interface represented by the `Fixture` representing an opinionated Facade. The architecture and extensibility points are described in [Internal Architecture](https://github.com/AutoFixture/AutoFixture/wiki/Internal-Architecture).
 * Usually each major version brings some features and breaking changes. See information below for more detail:
     * [v3 Release Notes](https://github.com/AutoFixture/AutoFixture/wiki/v3.0-Release-Notes)
+    * [v4 Release Notes](https://github.com/AutoFixture/AutoFixture/wiki/v4.0-Release-Notes)
 
 ## Contributing 
 
