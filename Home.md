@@ -21,7 +21,7 @@ The primary way to find answers is [via the AutoFixture tag on Stack Overflow](h
 
 ## Detailed articles
 
-There are extensive articles on [ploeh blog](http://blog.ploeh.dk/tags.html#AutoFixture-ref) covering varying aspects directly and indirectly related to AutoFixture's design. 
+There are extensive articles on [ploeh blog](http://blog.ploeh.dk/tags/#AutoFixture-ref) covering varying aspects directly and indirectly related to AutoFixture's design. 
 
 Other resources:
 
