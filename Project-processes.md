@@ -39,7 +39,7 @@ Internally, when you push a SemVer tag, the sequence is following:
 
 # Pull Request review
 
-Pull Requests are reviewed by the @AutoFixture/core team members (except @ploeh after the [Governance Model change](https://github.com/AutoFixture/AutoFixture/issues/703)).
+Pull Requests are reviewed by the @AutoFixture/core team members.
 
 Pull Request may be merged __only if__:
 - It is approved. To consider PR approved it should either:
