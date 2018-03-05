@@ -9,7 +9,7 @@ The `Fixture` class is defined in the `AutoFixture` namespace, and unless you ex
 
 The `Fixture` class is a specialization that packages the components of the kernel in a very specific way to implement the features and behavior of AutoFixture as shown on this illustration:
 
-<a href="https://user-images.githubusercontent.com/3275797/36981873-4cdf1256-205c-11e8-8877-1b0775d022f6.png" style="display: inline;"><img height="50%" src="https://user-images.githubusercontent.com/3275797/36981873-4cdf1256-205c-11e8-8877-1b0775d022f6.png" style="display: block; margin-left: auto; margin-right: auto;" /></a>
+<a href="https://user-images.githubusercontent.com/3275797/36981873-4cdf1256-205c-11e8-8877-1b0775d022f6.png" style="display: inline;"><img height="315" src="https://user-images.githubusercontent.com/3275797/36981873-4cdf1256-205c-11e8-8877-1b0775d022f6.png" style="display: block; margin-left: auto; margin-right: auto;" /></a>
 
 When you create a `Fixture` instance using the default constructor it prepares a set of Specimen Builders called the *engine parts*, corresponding to the middle block of the illustration. These Specimen Builders contain logic that handles well-known primitive types such as integers and strings, as well as a set of components that use Reflection to instantiate complex types via their constructors.
 
