@@ -1,7 +1,9 @@
 AutoFixture is built around a very extensible kernel. Elements of the kernel can be composed of a wide variety of granular components to provide arbitrary object creation services, but the **default** specialization is the `Fixture` class, which what you typically use to `Create` auto-generated values (aka Specimens, [Anonymous Variables](http://blogs.msdn.com/b/ploeh/archive/2008/11/17/anonymous-variables.aspx)):
 
-    var fixture = new Fixture();
-    var value = fixture.Create<string>();
+```csharp
+var fixture = new Fixture();
+var value = fixture.Create<string>();
+```
     
 The `Fixture` class is defined in the `AutoFixture` namespace, and unless you explicitly need to extend the kernel, you should only need to import this namespace. The kernel, on the other hand, is implemented in the `AutoFixture.Kernel` namespace. The `Fixture` class implements the appropriate kernel interface that enables it to create Specimens.
 
@@ -37,10 +39,12 @@ AutoFixture's kernel creates objects through a set of interfaces and an engine t
 
 To request a specimen we invoke the `Create` method from the `ISpecimenBuilder` interface:
 
-    public interface ISpecimenBuilder
-    {
-        object Create(object request, ISpecimenContext context);
-    }
+```csharp
+public interface ISpecimenBuilder
+{
+    object Create(object request, ISpecimenContext context);
+}
+```
 
 So what is a *request?* Technically, it can be *any* object, but in the *typical scenario* it's a `Type` instance. When we invoke the `Create<T>` or `CreateMany<T>` extension methods, they eventually end up invoking the `Create` method with `typeof(T)` as the request. However, it should be pointed out that although this is the typical scenario, it may result in lots of subsidiary requests for other instances, such as `PropertyInfo`, `ParameterInfo` or completely custom types. As long as at least one `ISpecimenBuilder` can handle the request, the request is considered valid.
 
@@ -50,7 +54,9 @@ The AutoFixture kernel is built around a chain of `ISpecimenBuilder` instances, 
 
 It is important to note that *null* is considered a valid specimen, so to signal that it cannot satisfy a request, a Specimen Builder must return an instance of the NoSpecimen signal type:
 
-    return new NoSpecimen();
+```csharp
+return new NoSpecimen();
+```
     
 Any other returned value (including *null*) is considered a valid specimen, which terminates the Chain of Responsibility and returns the specimen.
 
@@ -58,10 +64,12 @@ Any other returned value (including *null*) is considered a valid specimen, whic
 
 When requesting a specimen we must also provide an `ISpecimenContext` instance. This is the context in which the request is handled:
 
-    public interface ISpecimenContext
-    {
-        object Resolve(object request);
-    }
+```csharp
+public interface ISpecimenContext
+{
+    object Resolve(object request);
+}
+```
     
 The `Resolve` method simply provides a mechanism whereby a Specimen Builder can create subsidiary specimens to satisfy a request. As an example, the `ConstructorInvoker` Specimen Builder satisfies requests for types by using Reflection to invoke a public constructor on a Type. If that constructor requires parameters, `ConstructorInvoker` obtains the specimens involved via requests against the context based on the corresponding `ParameterInfo` instances.
 
