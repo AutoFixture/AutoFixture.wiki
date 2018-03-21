@@ -18,9 +18,9 @@ Deployment of new versions was automated and happens automatically as soon as a 
 
 1. Review all the changes since the last SemVer tag and evaluate the next version in accordance with [SemVer 2.0.0](http://semver.org/spec/v2.0.0.html).
 2. [Draft](https://github.com/AutoFixture/AutoFixture/releases/new) a new release using [GitHub UI](https://github.com/AutoFixture/AutoFixture/releases):
-    1. fill the "Tag version" field with a new SemVer tag describing a new version. For instance, if the new version should be `3.53.1`, the value should be `v3.53.1`;
+    1. fill the "Tag version" field with a new SemVer tag describing a new version. Example: `v3.53.1`;
     1. pick up the branch or commit that should be tagged. Usually, that is the `master` branch;
-    1. fill the title with `Version VERSION`, where `VERSION` is a new version without the `v` prefix (example of title: `Version 3.53.1`);
+    1. fill the title with `Version VERSION`, where `VERSION` is a new version without the `v` prefix (example: `Version 3.53.1`);
     1. describe changes in the body;
     1. set the "pre-release" mark if new tag contains a pre-release suffix (e.g. `-beta1`).
 
