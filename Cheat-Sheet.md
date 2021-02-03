@@ -46,7 +46,7 @@ int: 27, followed by 9, then by 171, etc.
 
 ### More Information ###
 
-https://github.com/AutoFixture/AutoFixture/wiki/Version-History#numbers-are-random
+https://github.com/AutoFixture/AutoFixture/wiki/v3.0-Release-Notes#numbers-are-random
 
 ## Complex Type ##
 
