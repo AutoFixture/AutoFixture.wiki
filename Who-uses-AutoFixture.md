@@ -1,5 +1,3 @@
-# Who uses AutoFixture
-
 AutoFixture is used around the world, as the following quotes testify:
 
 > "I’ve introduced AutoFixture to my developers (at www.gab.de ) some time ago. We’ve been using it successfully with xUnit in multiple projects all across the .NET technology stack. We also use it for feeding dummy data to the UI when developing prototypes. That saved us quite some time.
