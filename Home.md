@@ -6,6 +6,24 @@ These pages provide the key documentation for AutoFixture:
     * [v3 Release Notes](https://github.com/AutoFixture/AutoFixture/wiki/v3.0-Release-Notes)
     * [v4 Release Notes](https://github.com/AutoFixture/AutoFixture/wiki/v4.0-Release-Notes)
 
+## .NET platforms compatibility table
+
+| Product                    | .NET Framework            | .NET Standard               |
+| -------------------------- | ------------------------  | ------------------------    |
+| AutoFixture                | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 1.5, 2.0 |
+| AutoFixture.SeedExtensions | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 1.5, 2.0 |
+| AutoFixture.xUnit          | :heavy_check_mark: 4.5.2  | :heavy_minus_sign:          |
+| AutoFixture.xUnit2         | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 1.5, 2.0 |
+| AutoFixture.NUnit2         | :heavy_check_mark: 4.5.2  | :heavy_minus_sign:          |
+| AutoFixture.NUnit3         | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 1.5, 2.0 |
+| AutoFakeItEasy             | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 1.6, 2.0 |
+| AutoFoq                    | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 2.0      |
+| AutoMoq                    | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 1.5, 2.0 |
+| AutoNSubstitute            | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 1.5, 2.0 |
+| AutoRhinoMock              | :heavy_check_mark: 4.5.2  | :heavy_minus_sign:          |
+| Idioms                     | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 2.0      |
+| Idioms.FsCheck             | :heavy_check_mark: 4.5.2  | :heavy_check_mark: 2.0      |
+
 ## Contributing 
 
 AutoFixture has a consistent track record of welcoming new contributors and changes that fit within its mission; if you consistently supply code of a high standard, you will eventually be granted Developer rights. See [CONTRIBUTING](https://github.com/AutoFixture/AutoFixture/blob/master/CONTRIBUTING.md).
