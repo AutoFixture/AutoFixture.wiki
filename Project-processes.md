@@ -48,3 +48,31 @@ Pull Request may be merged __only if__:
 - It doesn't have pending reviews.
 
 This approach should allow all core team members to be aware of a PR and put their opinions before it's merged. On other hand, if most of the maintainers are busy, project will be alive if at least a single maintainer is active.
+
+# Monorepo approach
+
+Mono repository approach brings both advantages and drawbacks.
+
+Pros:
+- easier to maintain and track dependencies
+- easier release management
+- easier to verify that changes are non-breaking, as we run all the tests on build
+
+Cons:
+- noisy releases when we publish versions without changes due to the edits in other projects
+- if repository is not in a releasable state (e.g. we work on `vNext`), we cannot release quick fixes to libraries
+- not all the project are following mono-repo design, so it brings confusion to the overall picture
+
+Therefore, our choice is basically a trade-off and is primarily driven by the preferences and agreements between the active maintainers.
+
+Current choice is that we keep all the core product and actively maintained components in the main AutoFixture repo for convenience. By having the project in the main repository we implicitly commit to the higher level of support and compatibility, as we test the whole setup on each build.
+
+We however could have projects in the standalone repos:
+- old decommissioned project we don't actively support anymore
+- new non-stable or experimental integration. Those could be later migrated into main repo
+- projects which require special versioning due to the nature of their dependencies
+    An example could be a glue library for Entity Framework, ASP.NET Core, Microsoft Logging.
+    Those projects are deeply tied to the dependency version which is updated frequently, so it makes sense
+    to keep them in a separate repo and e.g. have versioning aligned with .NET version (like [Z.EntityFramework.Extensions.EFCore](https://www.nuget.org/packages/Z.EntityFramework.Extensions.EFCore)).
+
+There is no strict policy around it, rather it shall be a pragmatic choice which makes sense.
